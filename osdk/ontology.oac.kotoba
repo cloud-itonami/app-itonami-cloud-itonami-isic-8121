@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8121
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communitybuildingcleaningops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8121")
+  (:iri-base "https://itonami.cloud/ns/community-building-cleaning-ops#")
+
+  (class :community-building-cleaning-ops/CleaningServiceOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:community-building-cleaning-ops/DomainGovernedArtifact])
+    (:primary-key :community-building-cleaning-ops/entityId)
+    (:required [:community-building-cleaning-ops/entityId :community-building-cleaning-ops/orderCode :community-building-cleaning-ops/buildingName :community-building-cleaning-ops/serviceScope :community-building-cleaning-ops/scheduledStart :community-building-cleaning-ops/scheduledEnd :community-building-cleaning-ops/status])
+    (:invariant "No service order may be dispatched unless the assigned crew holds a valid certification level and all required chemical safety documentation")
+    (:meaning "Enforces safety, chemical-handling, and labor-compliance invariants across all cleaning operations before dispatch or completion."))
+
+  (class :community-building-cleaning-ops/CleaningCrew
+    (:extends [:kotoba/Resource])
+    (:implements [:community-building-cleaning-ops/DomainGovernedArtifact])
+    (:primary-key :community-building-cleaning-ops/entityId)
+    (:required [:community-building-cleaning-ops/entityId :community-building-cleaning-ops/crewName :community-building-cleaning-ops/crewSize :community-building-cleaning-ops/certificationLevel :community-building-cleaning-ops/active :community-building-cleaning-ops/lastInspection])
+    (:invariant "Robot deployment parameters must remain within the physics solver's validated envelope for the given floor surface and chemical concentratio")
+    (:meaning "Computes optimal robot deployment parameters (speed, pass overlap, chemical dilution) based on floor area, surface type, and soil load."))
+
+  (class :community-building-cleaning-ops/FloorCareRobot
+    (:extends [:kotoba/Resource])
+    (:implements [:community-building-cleaning-ops/DomainGovernedArtifact])
+    (:primary-key :community-building-cleaning-ops/entityId)
+    (:required [:community-building-cleaning-ops/entityId :community-building-cleaning-ops/robotModel :community-building-cleaning-ops/capabilityProfile :community-building-cleaning-ops/batteryLevel :community-building-cleaning-ops/lastMaintenance :community-building-cleaning-ops/operational])
+    (:invariant "A chemical with hazard class GHS-2 or above may only be deployed at sites with access scope 'restricted' or 'full-facility' and active venti")
+    (:meaning "Manages which chemicals are permitted for use at each building site based on hazard class, ventilation, and occupancy constraints."))
+
+  (class :community-building-cleaning-ops/ChemicalSupplyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-building-cleaning-ops/DomainGovernedArtifact])
+    (:primary-key :community-building-cleaning-ops/entityId)
+    (:required [:community-building-cleaning-ops/entityId :community-building-cleaning-ops/productCode :community-building-cleaning-ops/productType :community-building-cleaning-ops/quantityLiters :community-building-cleaning-ops/hazardClass :community-building-cleaning-ops/restockedAt])
+    (:invariant "No crew may be assigned to more than one concurrent service order, and all assignments must respect minimum rest intervals between shifts.")
+    (:meaning "Optimizes crew-to-order assignment considering crew size, certification, travel distance, and overlapping service windows."))
+
+  (class :community-building-cleaning-ops/ComplianceAuditEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-building-cleaning-ops/DomainGovernedArtifact])
+    (:primary-key :community-building-cleaning-ops/entityId)
+    (:required [:community-building-cleaning-ops/entityId :community-building-cleaning-ops/auditType :community-building-cleaning-ops/finding :community-building-cleaning-ops/severity :community-building-cleaning-ops/auditedAt :community-building-cleaning-ops/auditorId])
+    (:invariant "Once a ComplianceAuditEntry is filed, its properties may not be modified; corrections must be filed as a new entry referencing the original.")
+    (:meaning "Ensures compliance audit entries are immutable once filed and that any corrections are appended as new entries rather than overwriting."))
+
+  (class :community-building-cleaning-ops/BuildingSite
+    (:extends [:kotoba/Resource])
+    (:implements [:community-building-cleaning-ops/DomainGovernedArtifact])
+    (:primary-key :community-building-cleaning-ops/entityId)
+    (:required [:community-building-cleaning-ops/entityId :community-building-cleaning-ops/siteName :community-building-cleaning-ops/floorAreaSquareMeters :community-building-cleaning-ops/accessScope :community-building-cleaning-ops/cleaningFrequency :community-building-cleaning-ops/siteActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A physical building or facility where general cleaning operations are performed, with access-scope and floor-plan metadata."))
+
+  (relation :community-building-cleaning-ops/serviceOrderAssignedToCrew
+    (:from :community-building-cleaning-ops/CleaningServiceOrder)
+    (:to :community-building-cleaning-ops/CleaningCrew)
+    (:foreign-key :community-building-cleaning-ops/entityId))
+
+  (relation :community-building-cleaning-ops/serviceOrderAtBuildingSite
+    (:from :community-building-cleaning-ops/CleaningServiceOrder)
+    (:to :community-building-cleaning-ops/BuildingSite)
+    (:foreign-key :community-building-cleaning-ops/entityId))
+
+  (relation :community-building-cleaning-ops/robotDeployedForService
+    (:from :community-building-cleaning-ops/FloorCareRobot)
+    (:to :community-building-cleaning-ops/CleaningServiceOrder)
+    (:foreign-key :community-building-cleaning-ops/entityId))
+
+  (relation :community-building-cleaning-ops/chemicalUsedInService
+    (:from :community-building-cleaning-ops/ChemicalSupplyRecord)
+    (:to :community-building-cleaning-ops/CleaningServiceOrder)
+    (:foreign-key :community-building-cleaning-ops/entityId))
+
+  (relation :community-building-cleaning-ops/auditEntryForService
+    (:from :community-building-cleaning-ops/ComplianceAuditEntry)
+    (:to :community-building-cleaning-ops/CleaningServiceOrder)
+    (:foreign-key :community-building-cleaning-ops/entityId))
+
+  (action :community-building-cleaning-ops/dispatch-cleaning-crew
+    (:target :community-building-cleaning-ops/CleaningServiceOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign a qualified cleaning crew to a service order and transition its status to dispatched."))
+
+  (action :community-building-cleaning-ops/deploy-floor-care-robot
+    (:target :community-building-cleaning-ops/FloorCareRobot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deploy a floor-care robot to an active service order and verify operational readiness."))
+
+  (action :community-building-cleaning-ops/restock-chemical-supplies
+    (:target :community-building-cleaning-ops/ChemicalSupplyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a chemical supply restock event and update inventory levels and safety documentation."))
+
+  (action :community-building-cleaning-ops/file-compliance-audit
+    (:target :community-building-cleaning-ops/ComplianceAuditEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create an immutable audit-ledger entry for a cleaning operation covering safety or labor compliance."))
+
+  (action :community-building-cleaning-ops/complete-service-order
+    (:target :community-building-cleaning-ops/CleaningServiceOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a service order as completed, triggering final compliance verification and crew debrief."))
+
+)
