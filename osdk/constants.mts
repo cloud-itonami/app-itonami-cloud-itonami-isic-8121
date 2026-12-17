@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-8121" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-812-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.communitybuildingcleaningops" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic8121" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic8121" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Community Building Cleaning Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 8121 general building-cleaning operations covering janitorial service orders, crew dispatch, robotics-assisted floor care, chemical handling, and compliance audit records." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/community-building-cleaning-ops-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-8121 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-8121: cloud-itonami-8121" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic8121ToRepositoryAnchor",
+    "fromObject": "Isic8121SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic8121ToCanonicalParent",
+    "fromObject": "Isic8121SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 17 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-8121-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "CleaningServiceOrder": "entityId",
-  "CleaningCrew": "entityId",
-  "FloorCareRobot": "entityId",
-  "ChemicalSupplyRecord": "entityId",
-  "ComplianceAuditEntry": "entityId",
-  "BuildingSite": "entityId"
+  "Isic8121SchemeEntry": "schemeEntryId",
+  "Isic8121ConceptNode": "conceptNodeId",
+  "Isic8121CrosswalkEdge": "crosswalkEdgeId",
+  "Isic8121Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "dispatch-cleaning-crew": {
-    "objectType": "CleaningServiceOrder",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic8121SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "deploy-floor-care-robot": {
-    "objectType": "FloorCareRobot",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic8121ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "restock-chemical-supplies": {
-    "objectType": "ChemicalSupplyRecord",
-    "primaryKey": "entityId"
-  },
-  "file-compliance-audit": {
-    "objectType": "ComplianceAuditEntry",
-    "primaryKey": "entityId"
-  },
-  "complete-service-order": {
-    "objectType": "CleaningServiceOrder",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic8121CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
