@@ -1,0 +1,114 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cloud-itonami-isic-8121
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.isic8121.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8121")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 17)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "CODE_OF_CONDUCT.md")
+    (:md/role :doc)
+    (:md/bytes 682)
+    (:md/sha256 "78443a5408e6b6b2d280d25de6a38edb35af651be15a45ec7a0a816a4098a642"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "CONTRIBUTING.md")
+    (:md/role :doc)
+    (:md/bytes 876)
+    (:md/sha256 "33f3890d2b9b2cb00aa80caa01fb912ce098ab5fa5ab4d02a73d238765e3a6dd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "GOVERNANCE.md")
+    (:md/role :doc)
+    (:md/bytes 1243)
+    (:md/sha256 "c7894a4028be53bfb2e1d78827ae5bb5f4d7276ef82af7186876538d4f90f094"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6894)
+    (:md/sha256 "57a72877ebc89fa1b3d98293ad37b0c986fb409ca275524ebccacf8a242f4465"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "SECURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1206)
+    (:md/sha256 "3ceb20841e93bc7483fc6301e343961d24856f910a543355604c5a891ff71c32"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "app/README.md")
+    (:md/role :readme)
+    (:md/bytes 3308)
+    (:md/sha256 "a168d77c8d9299e51bfab76e92f1d51f689094b6a569ff3a36cc877f13cce4e4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/business-model.md")
+    (:md/role :doc)
+    (:md/bytes 1513)
+    (:md/sha256 "2c931d24b9eeec620ca3c13aba2e782a19d378c7b54b259df3ea186d689b6c74"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/operator-guide.md")
+    (:md/role :doc)
+    (:md/bytes 1058)
+    (:md/sha256 "42dd886b863eceacb1bc77b4a941e5c899558960939edb889577f60b5738dbb5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 1288)
+    (:md/sha256 "86be3963afc2743d350761fcb961b6de9acd43f0f85d484bca9fe1073ce0964d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1101)
+    (:md/sha256 "5cb9e6886e51839c5c034ded4cbcf5a124157b6fb8542d88920736060b567380"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "hermes/profiles/physai-isic-8121/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 5793)
+    (:md/sha256 "ba0f663b9456b040581716a03bb0eff7c7305bc472062fb5c2b710242f4d7c8e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "hermes/profiles/samu/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 6644)
+    (:md/sha256 "da9fb805adda3cf2975c7535979fa581dbbad36e5f031c045d9e53d0bb88b229"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "hermes/profiles/samu/skills/itonami-business-bots/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 19574)
+    (:md/sha256 "4dd5f8d222468bb57f2494c6d4ba2a295f4c5fbcc8ad2c8d3341591770562733"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "hermes/profiles/samu/skills/itonami-business-bots/references/biscuit-authority-map.md")
+    (:md/role :doc)
+    (:md/bytes 4681)
+    (:md/sha256 "6eb8c8663e1b87f343bec72d2a4afa1b6aff17914ccec54cb3f02308424268e5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "hermes/profiles/samu/skills/itonami-business-bots/references/launch-contract.md")
+    (:md/role :doc)
+    (:md/bytes 9944)
+    (:md/sha256 "b7f28a042802e12d6c93bdc9014fe3b73060651deaaa92b80f324aeb37f9baad"))
+
+  (instance :gov/DocumentationArtifact :md/doc-16
+    (:md/path "hermes/profiles/samu/skills/itonami-business-bots/references/worker-build-deploy.md")
+    (:md/role :doc)
+    (:md/bytes 5433)
+    (:md/sha256 "fc2da54ecf0fd88a3a77c2911e0e4092373817e5577cc06ced595b57ef31c8f4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-17
+    (:md/path "hermes/profiles/samu/skills/itonami-business-bots/references/worker-versions.md")
+    (:md/role :doc)
+    (:md/bytes 1549)
+    (:md/sha256 "d113d34e757e5d42fd50ecf09333cc498d3fcd39a5f55fc08b83e87a338f10b2"))
+
+)

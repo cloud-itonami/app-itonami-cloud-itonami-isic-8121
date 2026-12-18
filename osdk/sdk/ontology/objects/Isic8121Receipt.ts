@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CleaningServiceOrder } from './CleaningServiceOrder.js';
+import type { Isic8121SchemeEntry } from './Isic8121SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FloorCareRobot {
+export namespace Isic8121Receipt {
   export type PropertyKeys =
-    | 'batteryLevel'
-    | 'capabilityProfile'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastMaintenance'
-    | 'operational'
-    | 'robotModel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly deployedOrders: CleaningServiceOrder.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8121SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatteryLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batteryLevel: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CapabilityProfile'
-     */
-    readonly capabilityProfile: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace FloorCareRobot {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +70,39 @@ export namespace FloorCareRobot {
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenance'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastMaintenance: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Operational'
+     *   display name: 'ReceiptId'
      */
-    readonly operational: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RobotModel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly robotModel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace FloorCareRobot {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FloorCareRobot, FloorCareRobot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8121Receipt, Isic8121Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FloorCareRobot.Props = keyof FloorCareRobot.Props,
-  > = $Osdk.Instance<FloorCareRobot, OPTIONS, K>;
+    K extends keyof Isic8121Receipt.Props = keyof Isic8121Receipt.Props,
+  > = $Osdk.Instance<Isic8121Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FloorCareRobot.Props = keyof FloorCareRobot.Props,
+    K extends keyof Isic8121Receipt.Props = keyof Isic8121Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FloorCareRobot extends $ObjectTypeDefinition {
+export interface Isic8121Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FloorCareRobot';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8121Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FloorCareRobot.ObjectSet;
-    props: FloorCareRobot.Props;
-    linksType: FloorCareRobot.Links;
-    strictProps: FloorCareRobot.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FloorCareRobot';
-    description: 'A robotics unit used for autonomous or semi-autonomous floor scrubbing, vacuuming, or waxing operations.';
-    displayName: 'Floor Care Robot';
+    objectSet: Isic8121Receipt.ObjectSet;
+    props: Isic8121Receipt.Props;
+    linksType: Isic8121Receipt.Links;
+    strictProps: Isic8121Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8121Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8121.';
+    displayName: 'ISIC-8121 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface FloorCareRobot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deployedOrders: $ObjectMetadata.Link<CleaningServiceOrder, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic8121SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatteryLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      batteryLevel: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CapabilityProfile'
-       */
-      capabilityProfile: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface FloorCareRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +205,39 @@ export interface FloorCareRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenance'
+       *   display name: 'OntologyVerificationState'
        */
-      lastMaintenance: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Operational'
+       *   display name: 'ReceiptId'
        */
-      operational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotModel'
+       *   display name: 'RepositoryAnchorId'
        */
-      robotModel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface FloorCareRobot extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FloorCareRobot';
+    rid: 'ri.Isic8121Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FloorCareRobot = {
+export const Isic8121Receipt = {
   type: 'object',
-  apiName: 'FloorCareRobot',
+  apiName: 'Isic8121Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FloorCareRobot',
+    rid: 'ri.Isic8121Receipt',
   },
-} satisfies FloorCareRobot & { internalDoNotUseMetadata: { rid: string } } as FloorCareRobot;
+} satisfies Isic8121Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8121Receipt;

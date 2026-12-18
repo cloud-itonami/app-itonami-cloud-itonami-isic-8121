@@ -1,11 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CleaningCrew } from './CleaningCrew.js';
-import type { BuildingSite } from './BuildingSite.js';
-import type { FloorCareRobot } from './FloorCareRobot.js';
-import type { ChemicalSupplyRecord } from './ChemicalSupplyRecord.js';
-import type { ComplianceAuditEntry } from './ComplianceAuditEntry.js';
+import type { Isic8121ConceptNode } from './Isic8121ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,37 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CleaningServiceOrder {
+export namespace Isic8121CrosswalkEdge {
   export type PropertyKeys =
-    | 'buildingName'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'orderCode'
-    | 'scheduledEnd'
-    | 'scheduledStart'
-    | 'serviceScope'
-    | 'status'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedOrders: CleaningCrew.ObjectSet;
-    readonly auditedOrders: $SingleLinkAccessor<ComplianceAuditEntry>;
-    readonly deployedOrders: $SingleLinkAccessor<FloorCareRobot>;
-    readonly siteOrders: BuildingSite.ObjectSet;
-    readonly usedInOrders: $SingleLinkAccessor<ChemicalSupplyRecord>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic8121ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BuildingName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly buildingName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,15 +58,15 @@ export namespace CleaningServiceOrder {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -83,33 +82,33 @@ export namespace CleaningServiceOrder {
     /**
      *   property status: active
      *
-     *   display name: 'OrderCode'
+     *   display name: 'MappingRelation'
      */
-    readonly orderCode: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceScope'
+     *   display name: 'TargetConceptCode'
      */
-    readonly serviceScope: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -125,35 +124,35 @@ export namespace CleaningServiceOrder {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CleaningServiceOrder, CleaningServiceOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8121CrosswalkEdge, Isic8121CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CleaningServiceOrder.Props = keyof CleaningServiceOrder.Props,
-  > = $Osdk.Instance<CleaningServiceOrder, OPTIONS, K>;
+    K extends keyof Isic8121CrosswalkEdge.Props = keyof Isic8121CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic8121CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CleaningServiceOrder.Props = keyof CleaningServiceOrder.Props,
+    K extends keyof Isic8121CrosswalkEdge.Props = keyof Isic8121CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CleaningServiceOrder extends $ObjectTypeDefinition {
+export interface Isic8121CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CleaningServiceOrder';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8121CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CleaningServiceOrder.ObjectSet;
-    props: CleaningServiceOrder.Props;
-    linksType: CleaningServiceOrder.Links;
-    strictProps: CleaningServiceOrder.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CleaningServiceOrder';
-    description: 'A janitorial or floor-care service request for a building, scoped to ISIC 8121 activities such as vacuuming, mopping, floor scrubbing, and restroom cleaning.';
-    displayName: 'Cleaning Service Order';
+    objectSet: Isic8121CrosswalkEdge.ObjectSet;
+    props: Isic8121CrosswalkEdge.Props;
+    linksType: Isic8121CrosswalkEdge.Links;
+    strictProps: Isic8121CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic8121CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-8121 concepts to external registries.';
+    displayName: 'ISIC-8121 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -161,28 +160,30 @@ export interface CleaningServiceOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedOrders: $ObjectMetadata.Link<CleaningCrew, true>;
-      auditedOrders: $ObjectMetadata.Link<ComplianceAuditEntry, false>;
-      deployedOrders: $ObjectMetadata.Link<FloorCareRobot, false>;
-      siteOrders: $ObjectMetadata.Link<BuildingSite, true>;
-      usedInOrders: $ObjectMetadata.Link<ChemicalSupplyRecord, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic8121ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BuildingName'
+       *   display name: 'CanonicalTargetId'
        */
-      buildingName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,15 +193,15 @@ export interface CleaningServiceOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,33 +217,33 @@ export interface CleaningServiceOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OrderCode'
+       *   display name: 'MappingRelation'
        */
-      orderCode: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'OntologyVerificationState'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceScope'
+       *   display name: 'TargetConceptCode'
        */
-      serviceScope: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'TargetSchemeCode'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,21 +257,21 @@ export interface CleaningServiceOrder extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CleaningServiceOrder';
+    rid: 'ri.Isic8121CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CleaningServiceOrder = {
+export const Isic8121CrosswalkEdge = {
   type: 'object',
-  apiName: 'CleaningServiceOrder',
+  apiName: 'Isic8121CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CleaningServiceOrder',
+    rid: 'ri.Isic8121CrosswalkEdge',
   },
-} satisfies CleaningServiceOrder & { internalDoNotUseMetadata: { rid: string } } as CleaningServiceOrder;
+} satisfies Isic8121CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic8121CrosswalkEdge;
